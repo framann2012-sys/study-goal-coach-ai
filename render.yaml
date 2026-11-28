@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: study-goal-coach-ai
+    runtime: node
+    plan: starter
+    buildCommand: node --check server.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-haiku-5-5
+      - key: LIMIT_PER_INSTALL_DAILY
+        value: '60'
+      - key: LIMIT_PER_IP_DAILY
+        value: '200'
+      - key: LIMIT_GLOBAL_DAILY
+        value: '5000'
+      - key: OPERATOR_NAME
+        sync: false
+      - key: OPERATOR_ADDRESS
+        sync: false
+      - key: SUPPORT_EMAIL
+        sync: false
